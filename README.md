@@ -6,7 +6,7 @@ Requires [jpm](https://github.com/java-package-manager/jpm#install) on `PATH`. T
 
 ## Install
 
-Until the extension is in Zed's extension list, clone this repository, then run **zed: install dev extension** and choose the folder. Zed builds it, which needs [Rust](https://rustup.rs) installed through rustup. For Java, install Zed's **Java** extension too.
+Install **jpm** from Zed's extensions page (**zed: extensions**), and Zed's **Java** extension for Java. To work on this extension, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What it does
 
