@@ -1,0 +1,18 @@
+id = "jpm-lsp"
+name = "jpm"
+version = "0.1.0"
+schema_version = 1
+authors = ["java-package-manager"]
+description = "Support for jpm, the Java package manager: project.jsonc, and libraries and modules for the Java extension"
+repository = "https://github.com/java-package-manager/jpm-zed"
+
+[language_servers.jpm]
+name = "jpm"
+languages = ["JSONC", "Java", "Kotlin", "Groovy", "Scala"]
+
+[language_servers.jpm.language_ids]
+"JSONC" = "jsonc"
+"Java" = "java"
+"Kotlin" = "kotlin"
+"Groovy" = "groovy"
+"Scala" = "scala"
