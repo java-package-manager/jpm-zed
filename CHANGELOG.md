@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Without jpm on `PATH`, the extension downloads the newest release, checks its SHA-256 and runs that.
 

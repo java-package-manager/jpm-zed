@@ -1,6 +1,6 @@
 id = "jpm-lsp"
 name = "jpm"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 authors = ["java-package-manager"]
 description = "Support for jpm, the Java package manager: project.jsonc, and libraries and modules for the Java extension"
