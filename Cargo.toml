@@ -1,6 +1,6 @@
 [package]
 name = "jpm-zed"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "MIT"
 publish = false
@@ -9,4 +9,5 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
+sha2 = "0.10"
 zed_extension_api = "0.7.0"
