@@ -1,14 +1,15 @@
+mod download;
+
 use zed_extension_api::settings::LspSettings;
 use zed_extension_api::{self as zed, serde_json, Command, LanguageServerId, Result, Worktree};
 
-const MISSING: &str = "jpm is not on PATH. Install it from \
-    https://github.com/java-package-manager/jpm and start Zed again, or set `lsp.jpm.binary.path`";
-
-struct Jpm;
+struct Jpm {
+    downloaded: Option<String>,
+}
 
 impl zed::Extension for Jpm {
     fn new() -> Self {
-        Jpm
+        Jpm { downloaded: None }
     }
 
     fn language_server_command(&mut self, id: &LanguageServerId, worktree: &Worktree) -> Result<Command> {
@@ -19,8 +20,12 @@ impl zed::Extension for Jpm {
             Some(binary) => (binary.path, binary.arguments, binary.env),
             None => (None, None, None),
         };
+        let command = match path.or_else(|| worktree.which("jpm")) {
+            Some(own) => own,
+            None => self.downloaded(id)?,
+        };
         Ok(Command {
-            command: path.or_else(|| worktree.which("jpm")).ok_or(MISSING)?,
+            command,
             args: arguments.unwrap_or_else(|| vec!["lsp".into()]),
             env: worktree
                 .shell_env()
@@ -36,6 +41,15 @@ impl zed::Extension for Jpm {
         _worktree: &Worktree,
     ) -> Result<Option<serde_json::Value>> {
         Ok(Some(serde_json::json!({ "eclipseFiles": true })))
+    }
+}
+
+impl Jpm {
+    fn downloaded(&mut self, id: &LanguageServerId) -> Result<String> {
+        if self.downloaded.is_none() {
+            self.downloaded = Some(download::jpm(id)?);
+        }
+        Ok(self.downloaded.clone().unwrap_or_default())
     }
 }
 

@@ -2,7 +2,7 @@
 
 Support for [jpm](https://github.com/java-package-manager/jpm) projects in [Zed](https://zed.dev): Zed's Java extension knows each module's sources, dependencies, JDK and compiler options, and `project.jsonc` shows its problems as you type.
 
-Requires [jpm](https://github.com/java-package-manager/jpm#install) on `PATH`. The Java support needs jpm 0.38.0 or newer; problems as you type need jpm 0.35.0.
+The extension runs the [jpm](https://github.com/java-package-manager/jpm#install) on your `PATH`. Without one, it downloads the newest release for itself, and newer ones as they come out. That jpm is not on your terminal's `PATH`: to use `jpm` there and in tasks, install it. The Java support needs jpm 0.38.0 or newer; problems as you type need jpm 0.35.0.
 
 ## Install
 
@@ -61,7 +61,7 @@ Zed's Java server reads Eclipse's project files, so `jpm lsp` writes `.project`,
 
 ## Settings
 
-When jpm is not on `PATH`:
+To use a jpm that is not on `PATH`:
 
 ```json
 { "lsp": { "jpm": { "binary": { "path": "/path/to/jpm", "arguments": ["lsp"] } } } }
